@@ -1,0 +1,55 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; background: #05060f; overflow: hidden; }
+body { font-family: "Segoe UI", Arial, Helvetica, sans-serif; color: #eaf6ff; }
+#stage { position: relative; width: 1280px; height: 720px; margin: 0 auto; }
+#game { display: block; width: 1280px; height: 720px; background: #0a0e24; }
+#hud { position: absolute; inset: 0; pointer-events: none; }
+.panel {
+  position: absolute; background: rgba(5, 8, 24, 0.72); border: 1px solid rgba(0, 229, 255, 0.55);
+  border-radius: 8px; padding: 8px 12px; text-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
+}
+#hud-top-left { top: 12px; left: 12px; min-width: 210px; }
+#lap { font-size: 30px; font-weight: 900; letter-spacing: 1px; color: #00e5ff; }
+#race-time, #lap-time, #best-lap { font-size: 15px; font-weight: 700; color: #d8f6ff; margin-top: 2px; }
+#hud-top-right { top: 12px; right: 12px; text-align: right; min-width: 190px; }
+#position { font-size: 34px; font-weight: 900; color: #ff2e63; text-shadow: 0 0 10px rgba(255, 46, 99, 0.7); }
+#gap, #checkpoint { font-size: 15px; font-weight: 700; color: #d8f6ff; margin-top: 2px; }
+#hud-bottom-right { bottom: 12px; right: 12px; text-align: right; min-width: 200px; }
+#speed { font-size: 52px; font-weight: 900; line-height: 0.95; color: #ffffff; }
+#speed-unit { font-size: 13px; font-weight: 700; color: #00e5ff; letter-spacing: 1px; }
+#boost-bar { width: 180px; height: 10px; margin: 8px 0 4px auto; background: #12203a; border: 1px solid #00e5ff; border-radius: 5px; overflow: hidden; }
+#boost-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #00e5ff, #ff2e63); }
+#boost-label { font-size: 12px; font-weight: 700; color: #9be9ff; letter-spacing: 1px; }
+#minimap { position: absolute; left: 12px; bottom: 12px; background: rgba(5, 8, 24, 0.78);
+  border: 1px solid rgba(0, 229, 255, 0.55); border-radius: 8px; }
+#track-name { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+  font-size: 13px; font-weight: 800; letter-spacing: 2px; color: #9be9ff;
+  background: rgba(5, 8, 24, 0.6); padding: 5px 12px; border-radius: 6px; }
+#center-message { position: absolute; left: 50%; top: 34%; transform: translate(-50%, -50%);
+  font-size: 64px; font-weight: 900; letter-spacing: 4px; color: #ffffff;
+  text-shadow: 0 0 24px rgba(0, 229, 255, 0.9), 0 0 60px rgba(255, 46, 99, 0.7);
+  pointer-events: none; text-align: center; }
+#center-message.small { font-size: 34px; }
+.overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; text-align: center; background: rgba(4, 6, 18, 0.82); padding: 30px; }
+.overlay.hidden { display: none; }
+#menu { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.overlay h1 { font-size: 58px; font-weight: 900; letter-spacing: 4px; color: #00e5ff;
+  text-shadow: 0 0 30px rgba(0, 229, 255, 0.8); }
+.overlay .tagline { font-size: 17px; font-weight: 800; letter-spacing: 2px; color: #ff5c8a; margin: 10px 0 14px; }
+.overlay .brief { max-width: 720px; font-size: 16px; line-height: 1.5; color: #d8f6ff; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; margin: 18px 0;
+  font-size: 15px; color: #cfeeff; text-align: left; }
+.grid b { color: #00e5ff; margin-right: 8px; }
+.car-chip { display: inline-block; border-radius: 4px; color: #fff; font-weight: 900;
+  padding: 1px 7px; margin: 0 4px; }
+button { pointer-events: auto; cursor: pointer; margin-top: 8px; padding: 14px 34px; font-size: 20px;
+  font-weight: 900; letter-spacing: 2px; color: #04121a; background: #00e5ff; border: none; border-radius: 10px;
+  box-shadow: 0 0 26px rgba(0, 229, 255, 0.7); }
+button:hover { background: #ff2e63; color: #fff; box-shadow: 0 0 26px rgba(255, 46, 99, 0.7); }
+.controls { margin-top: 16px; font-size: 14px; color: #9be9ff; }
+.fine { margin-top: 8px; font-size: 12px; color: #6f87a8; }
+#results-table { border-collapse: collapse; margin: 10px 0; font-size: 17px; }
+#results-table td, #results-table th { padding: 6px 18px; border-bottom: 1px solid rgba(0, 229, 255, 0.35); text-align: left; }
+#results-table th { color: #00e5ff; letter-spacing: 1px; font-size: 14px; }
+#results-table tr.me td { color: #ff5c8a; font-weight: 900; }

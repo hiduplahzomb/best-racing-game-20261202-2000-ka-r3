@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Harbour GP — 3 Laps, 6 Cars, 2.4 km Night Circuit, 312 km/h</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="hud">
+    <div id="hud-top-left" class="panel">
+      <div id="lap">LAP 1/3</div>
+      <div id="race-time">TIME 0:00.000</div>
+      <div id="lap-time">LAP 0:00.000</div>
+      <div id="best-lap">BEST —</div>
+    </div>
+    <div id="hud-top-right" class="panel">
+      <div id="position">P6/6</div>
+      <div id="gap">GAP +0.000</div>
+      <div id="checkpoint">CHECKPOINT 0/8</div>
+    </div>
+    <div id="hud-bottom-right" class="panel">
+      <div id="speed">0</div>
+      <div id="speed-unit">km/h &middot; TOP 312</div>
+      <div id="boost-bar"><div id="boost-fill"></div></div>
+      <div id="boost-label">BOOST [SPACE]</div>
+    </div>
+    <canvas id="minimap" width="220" height="150"></canvas>
+    <div id="track-name">NEON HARBOUR GP &middot; DOCK 7 CIRCUIT &middot; 2.4 KM &middot; 6 CARS</div>
+  </div>
+  <div id="center-message"></div>
+  <div id="menu" class="overlay">
+    <h1>NEON HARBOUR GP</h1>
+    <p class="tagline">3 LAPS &middot; 6 CARS &middot; 2.4 KM NIGHT HARBOUR CIRCUIT &middot; TOP SPEED 312 KM/H</p>
+    <p class="brief">Night sprint around Dock 7. Brake early for the Crane Hairpin, ride the
+    cyan boost pads on the container straight, and stay on the asphalt: the gravel
+    runoff steals your speed. Beat 5 rival drivers over 3 laps. 8 checkpoints per lap
+    stop track-cutting from counting.</p>
+    <div class="grid">
+      <div><b>YOU</b><span class="car-chip" style="background:#ff2e63">P1</span> VOLT-7 &middot; 312 km/h</div>
+      <div><b>RIVALS</b> 5 drivers &middot; 284&ndash;306 km/h</div>
+      <div><b>TRACK</b> 2.4 km &middot; 14 corners &middot; 3 boost pads</div>
+      <div><b>RACE</b> 3 laps &middot; 8 checkpoints/lap</div>
+    </div>
+    <button id="start-button">START RACE &mdash; ENTER</button>
+    <p class="controls">W / &uarr; accelerate &nbsp;&middot;&nbsp; S / &darr; brake &nbsp;&middot;&nbsp;
+    A D / &larr; &rarr; steer &nbsp;&middot;&nbsp; SPACE boost &nbsp;&middot;&nbsp; P pause &nbsp;&middot;&nbsp; R restart &nbsp;&middot;&nbsp; M mute &nbsp;&middot;&nbsp; G autopilot demo</p>
+    <p class="fine">Original game. No network, no downloads, no accounts. All art and sound made in code.</p>
+  </div>
+  <div id="results" class="overlay hidden">
+    <h1 id="results-title">RACE COMPLETE</h1>
+    <p id="results-line" class="tagline"></p>
+    <table id="results-table"></table>
+    <button id="restart-button">RACE AGAIN &mdash; R</button>
+    <p class="controls">Your best lap and total time are shown above. Press R or click to race again.</p>
+  </div>
+  <div id="pause" class="overlay hidden">
+    <h1>PAUSED</h1>
+    <p class="tagline">P TO RESUME &middot; R TO RESTART</p>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
